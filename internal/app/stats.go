@@ -55,7 +55,7 @@ func (s *Service) BeneficiaryView(ctx context.Context, schemeID, beneficiaryID s
 	if ben.SchemeID != schemeID {
 		return nil, domain.ErrForbidden
 	}
-	conditions, err := s.store.ListConditionsByScheme(ctx, schemeID)
+	conditions, err := s.store.ListConditionsByBeneficiary(ctx, schemeID, beneficiaryID)
 	if err != nil {
 		return nil, err
 	}
